@@ -1,0 +1,9 @@
+{
+    "买天机符传": {
+        "recognition": {
+            "param": {
+                "expected": "衣|绣"
+            }
+        }
+    }
+}

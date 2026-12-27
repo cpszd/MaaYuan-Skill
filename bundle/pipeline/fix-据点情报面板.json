@@ -1,0 +1,959 @@
+{
+    "据点情报-进入最右屏": {
+        "next": [
+            "无行囊check",
+            "情报面板-三星-打开"
+        ]
+    },
+    "二星心纸-启动": {
+        "next": [
+            "情报面板-心纸-打开",
+            "[JumpBack]进入界面-据点"
+        ]
+    },
+    "二星情报启动": {
+        "next": [
+            "情报面板-二星-打开",
+            "[JumpBack]进入界面-据点"
+        ]
+    },
+    "一星情报启动": {
+        "next": [
+            "情报面板-一星-打开",
+            "[JumpBack]进入界面-据点"
+        ]
+    },
+    "情报面板-无行囊": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "^0$",
+                "replace": [
+                    "O",
+                    "0"
+                ],
+                "roi": [
+                    255,
+                    60,
+                    60,
+                    36
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "focus": "行囊已用完，据点情报结束",
+        "next": [
+            "stop"
+        ]
+    },
+    "情报面板-行囊不足": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "行囊回复",
+                "roi": [
+                    282,
+                    341,
+                    152,
+                    72
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    658,
+                    298,
+                    20,
+                    20
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "focus": "行囊不足，据点情报结束",
+        "next": [
+            "情报面板-关面板",
+            "stop"
+        ]
+    },
+    "情报面板-关面板": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "游历",
+                "roi": [
+                    300,
+                    170,
+                    130,
+                    60
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "next": [
+            "stop"
+        ]
+    },
+    "情报面板-三星-打开": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/base_check.png",
+                "roi": [
+                    2,
+                    1060,
+                    182,
+                    206
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    465,
+                    1138,
+                    32,
+                    25
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "据点情报：在快速扫荡面板里找三星情报",
+        "next": [
+            "情报面板-三星-已打开"
+        ]
+    },
+    "情报面板-三星-已打开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "游历",
+                "roi": [
+                    300,
+                    170,
+                    130,
+                    60
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    133,
+                    182,
+                    64,
+                    38
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "情报面板-无行囊",
+            "情报面板-三星-清计数"
+        ]
+    },
+    "情报面板-三星-清计数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "情报面板-三星-下滑",
+                        "情报面板-三星-走格子"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "情报面板-三星-找",
+            "情报面板-三星-下滑",
+            "情报面板-三星-没有"
+        ]
+    },
+    "情报面板-三星-找": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "情报面板三星.png",
+                "roi": [
+                    60,
+                    240,
+                    620,
+                    830
+                ],
+                "threshold": 0.93,
+                "order_by": "Vertical"
+            }
+        },
+        "timeout": 1500,
+        "next": [
+            "情报面板-三星-前往"
+        ],
+        "on_error": [
+            "情报面板-三星-下滑",
+            "情报面板-三星-没有"
+        ]
+    },
+    "情报面板-三星-前往": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "前往",
+                    "继续"
+                ],
+                "roi": "情报面板-三星-找",
+                "roi_offset": [
+                    182,
+                    70,
+                    137,
+                    27
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "focus": "前往三星情报",
+        "next": [
+            "情报面板-行囊不足",
+            "情报面板-三星-等事件页"
+        ]
+    },
+    "情报面板-三星-等事件页": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/event_entrance.png",
+                "roi": [
+                    203,
+                    478,
+                    343,
+                    44
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "timeout": 15000,
+        "next": [
+            "[JumpBack]情报面板-三星-走格子",
+            "情报面板-三星-打开"
+        ]
+    },
+    "情报面板-三星-走格子": {
+        "max_hit": 1,
+        "next": [
+            "据点情报走格子"
+        ]
+    },
+    "情报面板-三星-下滑": {
+        "max_hit": 10,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    950,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        450,
+                        1,
+                        1
+                    ]
+                ],
+                "duration": [
+                    1000
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "情报面板-三星-找",
+            "情报面板-三星-下滑",
+            "情报面板-三星-没有"
+        ]
+    },
+    "情报面板-三星-没有": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "没有可做的三星情报了",
+        "next": [
+            "二星心纸-启动",
+            "一星情报启动",
+            "stop"
+        ]
+    },
+    "情报面板-心纸-打开": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/base_check.png",
+                "roi": [
+                    2,
+                    1060,
+                    182,
+                    206
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    465,
+                    1138,
+                    32,
+                    25
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "据点情报：在快速扫荡面板里找奖励含心纸的二星情报",
+        "next": [
+            "情报面板-心纸-已打开"
+        ]
+    },
+    "情报面板-心纸-已打开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "游历",
+                "roi": [
+                    300,
+                    170,
+                    130,
+                    60
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    133,
+                    182,
+                    64,
+                    38
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "情报面板-无行囊",
+            "情报面板-心纸-清计数"
+        ]
+    },
+    "情报面板-心纸-清计数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "情报面板-心纸-下滑",
+                        "情报面板-心纸-走格子"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "情报面板-心纸-找",
+            "情报面板-心纸-下滑",
+            "情报面板-心纸-没有"
+        ]
+    },
+    "情报面板-心纸-找": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "内奸",
+                    "鹦鹉",
+                    "巫蛊",
+                    "珊瑚",
+                    "王母",
+                    "水军"
+                ],
+                "roi": [
+                    60,
+                    240,
+                    250,
+                    830
+                ],
+                "order_by": "Vertical"
+            }
+        },
+        "timeout": 1500,
+        "next": [
+            "情报面板-心纸-前往"
+        ],
+        "on_error": [
+            "情报面板-心纸-下滑",
+            "情报面板-心纸-没有"
+        ]
+    },
+    "情报面板-心纸-前往": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "前往",
+                    "继续"
+                ],
+                "roi": "情报面板-心纸-找",
+                "roi_offset": [
+                    270,
+                    65,
+                    140,
+                    31
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "focus": "前往奖励含心纸的二星情报",
+        "next": [
+            "情报面板-行囊不足",
+            "情报面板-心纸-等事件页"
+        ]
+    },
+    "情报面板-心纸-等事件页": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/event_entrance.png",
+                "roi": [
+                    203,
+                    478,
+                    343,
+                    44
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "timeout": 15000,
+        "next": [
+            "[JumpBack]情报面板-心纸-走格子",
+            "情报面板-心纸-打开"
+        ]
+    },
+    "情报面板-心纸-走格子": {
+        "max_hit": 1,
+        "next": [
+            "据点情报走格子"
+        ]
+    },
+    "情报面板-心纸-下滑": {
+        "max_hit": 10,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    950,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        450,
+                        1,
+                        1
+                    ]
+                ],
+                "duration": [
+                    1000
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "情报面板-心纸-找",
+            "情报面板-心纸-下滑",
+            "情报面板-心纸-没有"
+        ]
+    },
+    "情报面板-心纸-没有": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "没有可做的奖励含心纸的二星情报了",
+        "next": [
+            "二星情报启动"
+        ]
+    },
+    "情报面板-二星-打开": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/base_check.png",
+                "roi": [
+                    2,
+                    1060,
+                    182,
+                    206
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    465,
+                    1138,
+                    32,
+                    25
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "据点情报：在快速扫荡面板里找二星情报",
+        "next": [
+            "情报面板-二星-已打开"
+        ]
+    },
+    "情报面板-二星-已打开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "游历",
+                "roi": [
+                    300,
+                    170,
+                    130,
+                    60
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    133,
+                    182,
+                    64,
+                    38
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "情报面板-无行囊",
+            "情报面板-二星-清计数"
+        ]
+    },
+    "情报面板-二星-清计数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "情报面板-二星-下滑",
+                        "情报面板-二星-走格子"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "情报面板-二星-找",
+            "情报面板-二星-下滑",
+            "情报面板-二星-没有"
+        ]
+    },
+    "情报面板-二星-找": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "情报面板二星.png",
+                "roi": [
+                    60,
+                    240,
+                    620,
+                    830
+                ],
+                "threshold": 0.93,
+                "order_by": "Vertical"
+            }
+        },
+        "timeout": 1500,
+        "next": [
+            "情报面板-二星-前往"
+        ],
+        "on_error": [
+            "情报面板-二星-下滑",
+            "情报面板-二星-没有"
+        ]
+    },
+    "情报面板-二星-前往": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "前往",
+                    "继续"
+                ],
+                "roi": "情报面板-二星-找",
+                "roi_offset": [
+                    182,
+                    70,
+                    137,
+                    27
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "focus": "前往二星情报",
+        "next": [
+            "情报面板-行囊不足",
+            "情报面板-二星-等事件页"
+        ]
+    },
+    "情报面板-二星-等事件页": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/event_entrance.png",
+                "roi": [
+                    203,
+                    478,
+                    343,
+                    44
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "timeout": 15000,
+        "next": [
+            "[JumpBack]情报面板-二星-走格子",
+            "情报面板-二星-打开"
+        ]
+    },
+    "情报面板-二星-走格子": {
+        "max_hit": 1,
+        "next": [
+            "据点情报走格子"
+        ]
+    },
+    "情报面板-二星-下滑": {
+        "max_hit": 10,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    950,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        450,
+                        1,
+                        1
+                    ]
+                ],
+                "duration": [
+                    1000
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "情报面板-二星-找",
+            "情报面板-二星-下滑",
+            "情报面板-二星-没有"
+        ]
+    },
+    "情报面板-二星-没有": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "没有可做的二星情报了",
+        "next": [
+            "一星情报启动",
+            "stop"
+        ]
+    },
+    "情报面板-一星-打开": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/base_check.png",
+                "roi": [
+                    2,
+                    1060,
+                    182,
+                    206
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    465,
+                    1138,
+                    32,
+                    25
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "据点情报：在快速扫荡面板里找一星情报",
+        "next": [
+            "情报面板-一星-已打开"
+        ]
+    },
+    "情报面板-一星-已打开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "游历",
+                "roi": [
+                    300,
+                    170,
+                    130,
+                    60
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    133,
+                    182,
+                    64,
+                    38
+                ]
+            }
+        },
+        "post_delay": 800,
+        "next": [
+            "情报面板-无行囊",
+            "情报面板-一星-清计数"
+        ]
+    },
+    "情报面板-一星-清计数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "nodes": [
+                        "情报面板-一星-下滑",
+                        "情报面板-一星-走格子"
+                    ]
+                }
+            }
+        },
+        "next": [
+            "情报面板-一星-找",
+            "情报面板-一星-下滑",
+            "情报面板-一星-没有"
+        ]
+    },
+    "情报面板-一星-找": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "情报面板一星.png",
+                "roi": [
+                    60,
+                    240,
+                    620,
+                    830
+                ],
+                "threshold": 0.93,
+                "order_by": "Vertical"
+            }
+        },
+        "timeout": 1500,
+        "next": [
+            "情报面板-一星-前往"
+        ],
+        "on_error": [
+            "情报面板-一星-下滑",
+            "情报面板-一星-没有"
+        ]
+    },
+    "情报面板-一星-前往": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": [
+                    "前往",
+                    "继续"
+                ],
+                "roi": "情报面板-一星-找",
+                "roi_offset": [
+                    182,
+                    70,
+                    137,
+                    27
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000,
+        "focus": "前往一星情报",
+        "next": [
+            "情报面板-行囊不足",
+            "情报面板-一星-等事件页"
+        ]
+    },
+    "情报面板-一星-等事件页": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "template": "base/event_entrance.png",
+                "roi": [
+                    203,
+                    478,
+                    343,
+                    44
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "timeout": 15000,
+        "next": [
+            "[JumpBack]情报面板-一星-走格子",
+            "情报面板-一星-打开"
+        ]
+    },
+    "情报面板-一星-走格子": {
+        "max_hit": 1,
+        "next": [
+            "据点情报走格子"
+        ]
+    },
+    "情报面板-一星-下滑": {
+        "max_hit": 10,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    360,
+                    950,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        360,
+                        450,
+                        1,
+                        1
+                    ]
+                ],
+                "duration": [
+                    1000
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "next": [
+            "情报面板-一星-找",
+            "情报面板-一星-下滑",
+            "情报面板-一星-没有"
+        ]
+    },
+    "情报面板-一星-没有": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    666,
+                    117,
+                    11,
+                    9
+                ]
+            }
+        },
+        "post_delay": 1500,
+        "focus": "没有可做的一星情报了",
+        "next": [
+            "stop"
+        ]
+    }
+}

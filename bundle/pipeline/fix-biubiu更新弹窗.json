@@ -1,0 +1,74 @@
+{
+    "关闭biubiu": {
+        "post_delay": 2000,
+        "next": [
+            "[JumpBack]关闭biubiu加速器更新弹窗",
+            "[JumpBack]关闭biubiu加速器活动弹窗",
+            "点击加速",
+            "加速成功",
+            "[JumpBack]sub_启动biubiu"
+        ]
+    },
+    "关闭biubiu加速器活动弹窗": {
+        "doc": "biubiu启动时的活动/会员推广弹窗（下方居中圆形X），在点击加速前先关掉，避免accrec匹配到被遮罩变暗的卡片",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["^[X×x]$"],
+                "roi": [300, 930, 120, 120]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 500,
+        "post_delay": 1000
+    },
+    "确认加速按钮": {
+        "next": ["加速成功", "biubiu加速后更新弹窗"],
+        "on_error": ["biubiu加速后关闭活动弹窗"]
+    },
+    "biubiu加速后关闭活动弹窗": {
+        "doc": "点加速被活动弹窗遮罩挡住导致超时时，识别圆形X关闭后回到点击加速重点一次",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": ["^[X×x]$"],
+                "roi": [300, 930, 120, 120]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 500,
+        "post_delay": 1000,
+        "max_hit": 2,
+        "next": ["点击加速"]
+    },
+    "biubiu加速后更新弹窗": {
+        "doc": "点加速时才弹出的更新弹窗：点取消后回到点击加速重点一次",
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "更新",
+                "roi": [240, 440, 224, 127]
+            }
+        },
+        "next": ["biubiu加速后取消更新"]
+    },
+    "biubiu加速后取消更新": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "expected": "取消",
+                "roi": [86, 755, 271, 166]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "pre_delay": 500,
+        "post_delay": 1000,
+        "next": ["点击加速"]
+    }
+}
